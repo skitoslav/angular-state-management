@@ -1,0 +1,37 @@
+<h2>service-based works!</h2>
+
+<button type="button" (click)="loadUsers()">Load Users</button><br><br>
+
+@if (isLoadingUsers()) {
+  <ng-container *ngTemplateOutlet="loadingUsersTemplate"></ng-container>
+} @else {
+  @if (isLoadingUsersFailed()) {
+    <ng-container *ngTemplateOutlet="loadingUsersFailedTemplate"></ng-container>
+  } @else {
+    <ng-container *ngTemplateOutlet="usersTemplate"></ng-container>
+  }
+}
+
+<ng-template #loadingUsersTemplate>
+  <span>...Loading...</span>
+</ng-template>
+
+<ng-template #loadingUsersFailedTemplate>
+  <span>Oops! Something went wrong!</span>
+</ng-template>
+
+<ng-template #usersTemplate>
+  <div style="display: flex; flex-direction: row; gap: 16px; flex-wrap: wrap">
+    @for (user of users(); track user.id) {
+      <div style="display: inline-block; width: 100px; overflow: hidden">
+        <img [src]="user.avatar_url" alt="avatar" style="width: 100%">
+
+        <div style="display: flex; flex-direction: row; justify-content: space-between; gap: 8px">
+          <label>Login</label>
+
+          <span>{{user.login}}</span>
+        </div>
+      </div>
+    }
+  </div>
+</ng-template>
